@@ -1,0 +1,76 @@
+<form class="passenger-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <div formArrayName="passengers">
+    @for (_ of passengersArray.controls; track $index) {
+      <fieldset class="passenger-form__group" [formGroupName]="$index">
+        <legend class="passenger-form__legend">
+          Passenger {{ $index + 1 }}
+        </legend>
+
+        <div class="passenger-form__fields">
+          <!-- Full name -->
+          <div class="field">
+            <label class="field__label" [for]="'name-' + $index">Full name</label>
+            <input
+              [id]="'name-' + $index"
+              class="field__input"
+              [class.field__input--error]="fieldError($index, 'fullName')"
+              type="text"
+              formControlName="fullName"
+              placeholder="John Doe"
+            />
+            @if (fieldError($index, 'fullName')) {
+              <span class="field__error">Full name is required (min. 2 characters).</span>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="field">
+            <label class="field__label" [for]="'email-' + $index">Email address</label>
+            <input
+              [id]="'email-' + $index"
+              class="field__input"
+              [class.field__input--error]="fieldError($index, 'email')"
+              type="email"
+              formControlName="email"
+              placeholder="john@example.com"
+            />
+            @if (fieldError($index, 'email')) {
+              <span class="field__error">A valid email address is required.</span>
+            }
+          </div>
+
+          <!-- Document number (label & validation change per route type) -->
+          <div class="field">
+            <label class="field__label" [for]="'doc-' + $index">
+              {{ documentLabel }}
+            </label>
+            <input
+              [id]="'doc-' + $index"
+              class="field__input"
+              [class.field__input--error]="fieldError($index, 'documentNumber')"
+              type="text"
+              formControlName="documentNumber"
+              [placeholder]="isInternational() ? 'AB123456' : 'A12-345678'"
+              style="text-transform: uppercase"
+            />
+            @if (fieldError($index, 'documentNumber')) {
+              <span class="field__error">{{ documentHint }}</span>
+            }
+          </div>
+        </div>
+
+      </fieldset>
+    }
+  </div>
+
+  <div class="passenger-form__actions">
+    <button class="btn btn--outline" type="button" (click)="onCancel()">
+      ← Back
+    </button>
+    <button class="btn btn--primary" type="submit">
+      Confirm booking
+    </button>
+  </div>
+
+</form>
