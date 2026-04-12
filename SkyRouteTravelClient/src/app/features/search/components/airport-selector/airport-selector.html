@@ -1,0 +1,15 @@
+<div class="field">
+  <label class="field__label">{{ label() }}</label>
+  <select
+    class="field__select"
+    [value]="value()"
+    (change)="onChange($any($event.target).value)"
+  >
+    <option value="" disabled>Select airport</option>
+    @for (airport of airports(); track airport.code) {
+      <option [value]="airport.code">
+        {{ airport.code }} — {{ airport.city }} ({{ airport.country }})
+      </option>
+    }
+  </select>
+</div>
