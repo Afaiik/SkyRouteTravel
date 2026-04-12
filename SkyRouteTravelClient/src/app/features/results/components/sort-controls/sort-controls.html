@@ -1,0 +1,13 @@
+<div class="sort-controls">
+  <span class="sort-controls__label">Sort by:</span>
+  @for (btn of buttons; track btn.value) {
+    <button
+      class="sort-controls__btn"
+      [class.sort-controls__btn--active]="current() === btn.value"
+      (click)="select(btn.value)"
+      type="button"
+    >
+      {{ btn.label }}
+    </button>
+  }
+</div>
