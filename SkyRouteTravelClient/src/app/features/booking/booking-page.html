@@ -1,0 +1,46 @@
+@if (confirmation(); as conf) {
+  <app-booking-confirmation
+    [confirmation]="conf"
+    (searchAgain)="onSearchAgain()"
+  />
+} @else if (flight(); as f) {
+  <div class="booking-page">
+
+    <h1 class="booking-page__title">Complete your booking</h1>
+
+    <div class="booking-page__layout">
+
+      <!-- Left: passenger form -->
+      <div class="booking-page__main">
+        @if (confirming()) {
+          <div class="booking-page__confirming">
+            <div class="spinner"></div>
+            <p>Confirming your booking…</p>
+          </div>
+        } @else {
+          <section class="booking-page__card">
+            <h2 class="booking-page__section-title">Passenger details</h2>
+            <app-passenger-form
+              [flight]="f"
+              (formSubmit)="onConfirm($event)"
+              (cancelled)="onBack()"
+            />
+          </section>
+        }
+      </div>
+
+      <!-- Right: summary + price -->
+      <aside class="booking-page__sidebar">
+        <section class="booking-page__card">
+          <h2 class="booking-page__section-title">Flight details</h2>
+          <app-flight-summary [flight]="f" />
+        </section>
+
+        <section class="booking-page__card">
+          <app-price-breakdown [flight]="f" />
+        </section>
+      </aside>
+
+    </div>
+  </div>
+}

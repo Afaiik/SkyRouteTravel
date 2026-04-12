@@ -1,0 +1,32 @@
+<div class="flight-summary">
+  <div class="flight-summary__header">
+    <span class="flight-summary__provider">{{ flight().provider }}</span>
+    <span class="flight-summary__number">{{ flight().flightNumber }}</span>
+    <span class="flight-summary__cabin">{{ cabin }}</span>
+  </div>
+
+  <div class="flight-summary__route">
+    <div class="flight-summary__endpoint">
+      <span class="flight-summary__time">{{ dep }}</span>
+      <span class="flight-summary__code">{{ flight().origin.code }}</span>
+      <span class="flight-summary__city">{{ flight().origin.city }}</span>
+    </div>
+
+    <div class="flight-summary__middle">
+      <span class="flight-summary__duration">{{ duration }}</span>
+      <div class="flight-summary__line">
+        <div class="flight-summary__dot"></div>
+        <div class="flight-summary__dash"></div>
+        <div class="flight-summary__dot"></div>
+      </div>
+    </div>
+
+    <div class="flight-summary__endpoint flight-summary__endpoint--right">
+      <span class="flight-summary__time">{{ arr }}</span>
+      <span class="flight-summary__code">{{ flight().destination.code }}</span>
+      <span class="flight-summary__city">{{ flight().destination.city }}</span>
+    </div>
+  </div>
+
+  <p class="flight-summary__date">{{ date }}</p>
+</div>

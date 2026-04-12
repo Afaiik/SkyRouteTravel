@@ -1,0 +1,25 @@
+<div class="booking-confirmation">
+  <div class="booking-confirmation__icon">✓</div>
+
+  <h2 class="booking-confirmation__title">Booking confirmed!</h2>
+  <p class="booking-confirmation__subtitle">
+    Your booking reference is:
+  </p>
+  <div class="booking-confirmation__ref">
+    {{ confirmation().referenceCode }}
+  </div>
+
+  <div class="booking-confirmation__details">
+    <p>
+      <strong>{{ confirmation().flight.origin.city }}</strong>
+      →
+      <strong>{{ confirmation().flight.destination.city }}</strong>
+    </p>
+    <p>{{ confirmation().flight.flightNumber }} · {{ confirmation().flight.provider }}</p>
+    <p>{{ confirmation().passengers.length }} passenger{{ confirmation().passengers.length > 1 ? 's' : '' }}</p>
+  </div>
+
+  <button class="btn btn--primary" type="button" (click)="onSearchAgain()">
+    Search another flight
+  </button>
+</div>
