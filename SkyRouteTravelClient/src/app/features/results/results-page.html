@@ -1,0 +1,48 @@
+<div class="results-page">
+
+  <div class="results-page__header">
+    <div class="results-page__route">
+      @if (query(); as q) {
+        <h1 class="results-page__title">
+          {{ q.origin.city }} → {{ q.destination.city }}
+        </h1>
+        <p class="results-page__meta">
+          {{ q.departureDate }} · {{ q.passengers }} passenger{{ q.passengers > 1 ? 's' : '' }} · {{ q.cabinClass | titlecase }}
+        </p>
+      }
+    </div>
+    <button class="btn btn--outline" type="button" (click)="onNewSearch()">
+      ← New search
+    </button>
+  </div>
+
+  @if (loading()) {
+    <app-loading-spinner />
+  } @else if (sortedFlights().length === 0) {
+    <div class="results-page__empty">
+      <p class="results-page__empty-icon">✈</p>
+      <p class="results-page__empty-title">No flights found</p>
+      <p class="results-page__empty-sub">Try adjusting your search criteria.</p>
+    </div>
+  } @else {
+    <div class="results-page__toolbar">
+      <span class="results-page__count">
+        {{ sortedFlights().length }} flight{{ sortedFlights().length > 1 ? 's' : '' }} found
+      </span>
+      <app-sort-controls
+        [current]="sortOption()"
+        (sortChange)="onSortChange($event)"
+      />
+    </div>
+
+    <div class="results-page__list">
+      @for (flight of sortedFlights(); track flight.id) {
+        <app-flight-card
+          [flight]="flight"
+          (select)="onFlightSelect($event)"
+        />
+      }
+    </div>
+  }
+
+</div>

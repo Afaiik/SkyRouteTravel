@@ -1,0 +1,172 @@
+.flight-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.flight-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* Provider column */
+.flight-card__provider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.flight-card__provider-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.flight-card__flight-number {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.flight-card__cabin {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+/* Route column */
+.flight-card__route {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.flight-card__time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.flight-card__time-block--right {
+  align-items: flex-end;
+}
+
+.flight-card__time {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.flight-card__airport {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.flight-card__middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.flight-card__duration {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.flight-card__line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+}
+
+.flight-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.flight-card__dash {
+  flex: 1;
+  height: 2px;
+  background: var(--color-border);
+}
+
+.flight-card__route-label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* Price column */
+.flight-card__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.flight-card__price-total {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.flight-card__price-per-pax {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.flight-card__select {
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) var(--space-lg);
+  font-size: 0.9rem;
+}
+
+/* Button (shared) */
+.btn {
+  padding: var(--space-sm) var(--space-xl);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn--primary:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 700px) {
+  .flight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-card__price {
+    align-items: flex-start;
+  }
+}

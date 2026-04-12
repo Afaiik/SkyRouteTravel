@@ -1,0 +1,39 @@
+<article class="flight-card">
+  <div class="flight-card__provider">
+    <span class="flight-card__provider-name">{{ flight().provider }}</span>
+    <span class="flight-card__flight-number">{{ flight().flightNumber }}</span>
+    <span class="flight-card__cabin">{{ cabinLabel }}</span>
+  </div>
+
+  <div class="flight-card__route">
+    <div class="flight-card__time-block">
+      <span class="flight-card__time">{{ dep }}</span>
+      <span class="flight-card__airport">{{ flight().origin.code }}</span>
+    </div>
+
+    <div class="flight-card__middle">
+      <span class="flight-card__duration">{{ duration }}</span>
+      <div class="flight-card__line">
+        <div class="flight-card__dot"></div>
+        <div class="flight-card__dash"></div>
+        <div class="flight-card__dot"></div>
+      </div>
+      <span class="flight-card__route-label">
+        {{ flight().origin.city }} → {{ flight().destination.city }}
+      </span>
+    </div>
+
+    <div class="flight-card__time-block flight-card__time-block--right">
+      <span class="flight-card__time">{{ arr }}</span>
+      <span class="flight-card__airport">{{ flight().destination.code }}</span>
+    </div>
+  </div>
+
+  <div class="flight-card__price">
+    <div class="flight-card__price-total">{{ totalFmt }} total</div>
+    <div class="flight-card__price-per-pax">{{ perPaxFmt }} / person</div>
+    <button class="btn btn--primary flight-card__select" type="button" (click)="onSelect()">
+      Select
+    </button>
+  </div>
+</article>
