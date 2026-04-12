@@ -1,4 +1,4 @@
-namespace SkyRoute.Api
+namespace SkyRouteTravelApi
 {
     public class WeatherForecast
     {

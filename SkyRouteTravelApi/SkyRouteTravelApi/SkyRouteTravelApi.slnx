@@ -1,1 +1,6 @@
-<Solution />
+<Solution>
+  <Project Path="../SkyRoute.Core/SkyRoute.Core.csproj" />
+  <Project Path="../SkyRoute.Infrastructure/SkyRoute.Infrastructure.csproj" />
+  <Project Path="../SkyRoute.Services/SkyRoute.Services.csproj" />
+  <Project Path="SkyRouteTravelApi.csproj" />
+</Solution>

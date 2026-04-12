@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace SkyRoute.Api.Controllers
+namespace SkyRouteTravelApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
