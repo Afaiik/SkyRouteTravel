@@ -1,0 +1,71 @@
+<form class="search-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <div class="search-form__row search-form__row--airports">
+    <app-airport-selector
+      label="From"
+      [airports]="airports"
+      [value]="originValue.value ?? ''"
+      (valueChange)="onOriginChange($event)"
+    />
+    <app-airport-selector
+      label="To"
+      [airports]="airports"
+      [value]="destinationValue.value ?? ''"
+      (valueChange)="onDestinationChange($event)"
+    />
+  </div>
+
+  @if (form.errors?.['sameAirport'] && (originValue.touched || destinationValue.touched)) {
+    <p class="search-form__error">Origin and destination must be different airports.</p>
+  }
+
+  <div class="search-form__row">
+    <div class="field">
+      <label class="field__label" for="departureDate">Departure date</label>
+      <input
+        id="departureDate"
+        class="field__input"
+        [class.field__input--error]="dateField.invalid && dateField.touched"
+        type="date"
+        [min]="today"
+        formControlName="departureDate"
+      />
+      @if (dateField.touched && dateField.errors?.['required']) {
+        <span class="field__error">Date is required.</span>
+      }
+      @if (dateField.touched && dateField.errors?.['pastDate']) {
+        <span class="field__error">Date cannot be in the past.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="passengers">Passengers</label>
+      <input
+        id="passengers"
+        class="field__input"
+        [class.field__input--error]="passengersField.invalid && passengersField.touched"
+        type="number"
+        min="1"
+        max="9"
+        formControlName="passengers"
+      />
+      @if (passengersField.touched && passengersField.invalid) {
+        <span class="field__error">Must be between 1 and 9.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="cabinClass">Cabin class</label>
+      <select id="cabinClass" class="field__select" formControlName="cabinClass">
+        <option value="economy">Economy</option>
+        <option value="business">Business</option>
+        <option value="first">First Class</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="search-form__submit btn btn--primary" type="submit">
+    Search flights
+  </button>
+
+</form>
