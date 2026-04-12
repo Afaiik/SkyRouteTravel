@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SkyRoute.Core\SkyRoute.Core.csproj" />
+  </ItemGroup>
+
 </Project>

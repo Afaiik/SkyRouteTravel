@@ -10,4 +10,10 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SkyRoute.Core\SkyRoute.Core.csproj" />
+    <ProjectReference Include="..\SkyRoute.Infrastructure\SkyRoute.Infrastructure.csproj" />
+    <ProjectReference Include="..\SkyRoute.Services\SkyRoute.Services.csproj" />
+  </ItemGroup>
+
 </Project>
