@@ -47,20 +47,3 @@
   color: var(--color-muted);
   font-size: 0.95rem;
 }
-
-.btn {
-  padding: var(--space-sm) var(--space-xl);
-  border: none;
-  border-radius: var(--radius-md);
-  font-size: 1rem;
-  font-weight: 600;
-  transition: background 0.15s, transform 0.1s;
-}
-
-.btn--primary {
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.btn--primary:hover  { background: var(--color-primary-dark); }
-.btn--primary:active { transform: scale(0.98); }

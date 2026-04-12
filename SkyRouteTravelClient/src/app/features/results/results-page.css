@@ -64,22 +64,3 @@
   color: var(--color-muted);
 }
 
-/* Shared button */
-.btn {
-  padding: var(--space-sm) var(--space-xl);
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background 0.15s, transform 0.1s;
-}
-
-.btn--outline {
-  background: transparent;
-  border: 1.5px solid var(--color-border);
-  color: var(--color-text);
-}
-
-.btn--outline:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
