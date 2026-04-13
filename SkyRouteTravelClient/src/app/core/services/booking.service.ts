@@ -1,26 +1,20 @@
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { BookingConfirmation, BookingRequest } from '../models/booking.model';
-
-function randomAlpha(length: number): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  return Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-}
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class BookingService {
+  private http = inject(HttpClient);
+
   confirmBooking(request: BookingRequest): Observable<BookingConfirmation> {
-    const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    const referenceCode = `SKY-${date}-${randomAlpha(4)}`;
-
-    const confirmation: BookingConfirmation = {
-      referenceCode,
-      flight:     request.flight,
-      passengers: request.passengers,
-      bookedAt:   new Date().toISOString(),
-    };
-
-    return of(confirmation).pipe(delay(400));
+    return this.http
+      .post<{ data: BookingConfirmation }>(`${environment.apiBaseUrl}/api/bookings`, {
+        flightId:   request.flight.id,
+        passengers: request.passengers,
+      })
+      .pipe(map(res => res.data));
   }
 }
