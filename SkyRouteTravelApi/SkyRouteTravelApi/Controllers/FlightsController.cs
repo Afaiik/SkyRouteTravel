@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using SkyRoute.Core.Models;
+using SkyRoute.Core.Models.Base;
 using SkyRoute.Services;
 
 namespace SkyRouteTravelApi.Controllers;
@@ -35,6 +36,6 @@ public class FlightsController(FlightSearchService search, AirportService airpor
             return BadRequest(new ApiError("SAME_AIRPORT", "Origin and destination must be different."));
 
         var flights = await search.SearchAsync(origin, destination, departureDate, req.Passengers, cabinClass);
-        return Ok(flights);
+        return Ok(ResponseDto<IEnumerable<Flight>>.CreateResponse(flights));
     }
 }

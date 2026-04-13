@@ -1,15 +1,19 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, APP_INITIALIZER, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
 import { routes } from './app.routes';
-import { FLIGHT_PROVIDERS } from './providers/flight-provider.interface';
-import { GlobalAirProvider } from './providers/global-air.provider';
-import { BudgetWingsProvider } from './providers/budget-wings.provider';
+import { AirportService } from './core/services/airport.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    { provide: FLIGHT_PROVIDERS, useClass: GlobalAirProvider,  multi: true },
-    { provide: FLIGHT_PROVIDERS, useClass: BudgetWingsProvider, multi: true },
+    provideHttpClient(),
+    {
+      provide: APP_INITIALIZER,
+      useFactory: (svc: AirportService) => () => svc.loadAirports(),
+      deps: [AirportService],
+      multi: true,
+    },
   ]
 };
